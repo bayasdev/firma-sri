@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 1.0.2
+
+El README incluye un ejemplo de firma y verificación con un certificado de prueba y un enlace al sitio de la biblioteca. El repositorio ahora está en la organización Fiscalbase. El archivo de bloqueo actualiza `node-forge` a 1.4.4. No cambia la API ni el perfil de firma.
+
 ## 1.0.1
 
 Sin cambios en el código de la librería.
