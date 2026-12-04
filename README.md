@@ -1,12 +1,14 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/bayasdev/firma-sri/main/.github/banner.png" alt="firma-sri: firma electrónica de comprobantes del SRI" width="720">
+  <a href="https://fiscalbase.io/sandbox-sri?utm_source=firma-sri&amp;utm_medium=readme&amp;utm_campaign=package-banner#simular"><img src="https://assets.fiscalbase.io/packages/firma-sri/banner.svg" alt="firma-sri · Fiscalbase" width="100%"></a>
 </p>
+
+[Probar la emisión en Sandbox con Fiscalbase](https://fiscalbase.io/sandbox-sri?utm_source=firma-sri&utm_medium=readme&utm_campaign=package-banner#simular)
 
 # firma-sri
 
 Firma comprobantes electrónicos del SRI de Ecuador con un certificado `.p12`, y verifica la firma de los que recibes.
 
-[![npm](https://img.shields.io/npm/v/firma-sri)](https://www.npmjs.com/package/firma-sri) [![Descargas](https://img.shields.io/npm/dm/firma-sri)](https://www.npmjs.com/package/firma-sri) [![CI](https://github.com/bayasdev/firma-sri/actions/workflows/ci.yml/badge.svg)](https://github.com/bayasdev/firma-sri/actions/workflows/ci.yml) [![Licencia](https://img.shields.io/npm/l/firma-sri)](https://github.com/bayasdev/firma-sri/blob/main/LICENSE)
+[![npm](https://img.shields.io/npm/v/firma-sri)](https://www.npmjs.com/package/firma-sri) [![Descargas](https://img.shields.io/npm/dm/firma-sri)](https://www.npmjs.com/package/firma-sri) [![CI](https://github.com/fiscalbase/firma-sri/actions/workflows/ci.yml/badge.svg)](https://github.com/fiscalbase/firma-sri/actions/workflows/ci.yml) [![Licencia](https://img.shields.io/npm/l/firma-sri)](https://github.com/fiscalbase/firma-sri/blob/main/LICENSE)
 
 ```typescript
 import { readFile } from "node:fs/promises";
@@ -164,7 +166,7 @@ pnpm build        # compila a dist/
 
 Las pruebas que verifican con [xmlsec1](https://www.aleksey.com/xmlsec/) corren si lo tienes instalado (`brew install xmlsec1`, `apt install xmlsec1`). CI siempre las corre.
 
-Cada cambio llega a `main` con un pull request. Las reglas del repositorio están en [AGENTS.md](https://github.com/bayasdev/firma-sri/blob/main/AGENTS.md).
+Cada cambio llega a `main` con un pull request. Las reglas del repositorio están en [AGENTS.md](https://github.com/fiscalbase/firma-sri/blob/main/AGENTS.md).
 
 ## In English
 
@@ -181,4 +183,4 @@ It needs Node.js 22.12 or later. Function names, error reasons and messages are 
 
 ## Licencia
 
-[Apache 2.0](https://github.com/bayasdev/firma-sri/blob/main/LICENSE). Los esquemas con que se prueba (`tests/data/xsd`) son del [SRI](https://www.sri.gob.ec/facturacion-electronica), del [W3C](https://www.w3.org/TR/xmldsig-core/) y del [ETSI](https://uri.etsi.org/01903/v1.3.2/), y no se publican con el paquete.
+[Apache 2.0](https://github.com/fiscalbase/firma-sri/blob/main/LICENSE). Los esquemas con que se prueba (`tests/data/xsd`) son del [SRI](https://www.sri.gob.ec/facturacion-electronica), del [W3C](https://www.w3.org/TR/xmldsig-core/) y del [ETSI](https://uri.etsi.org/01903/v1.3.2/), y no se publican con el paquete.
