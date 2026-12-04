@@ -24,15 +24,15 @@
     "xml signature",
     "xmldsig"
   ],
-  "homepage": "https://github.com/bayasdev/firma-sri#readme",
+  "homepage": "https://github.com/fiscalbase/firma-sri#readme",
   "bugs": {
-    "url": "https://github.com/bayasdev/firma-sri/issues"
+    "url": "https://github.com/fiscalbase/firma-sri/issues"
   },
   "license": "Apache-2.0",
   "author": "Victor Bayas",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bayasdev/firma-sri.git"
+    "url": "git+https://github.com/fiscalbase/firma-sri.git"
   },
   "files": [
     "dist",
