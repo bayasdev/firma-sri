@@ -4,6 +4,8 @@
 
 # firma-sri
 
+[Sitio de la biblioteca](https://fiscalbase.io/open-source/firma-sri)
+
 Firma el XML de los seis comprobantes electrónicos de Ecuador con un archivo `.p12`. Verifica también los comprobantes recibidos: quién los firmó y si el contenido cambió. Todo ocurre en tu servidor.
 
 [![npm](https://img.shields.io/npm/v/firma-sri)](https://www.npmjs.com/package/firma-sri) [![Descargas](https://img.shields.io/npm/dm/firma-sri)](https://www.npmjs.com/package/firma-sri) [![CI](https://github.com/fiscalbase/firma-sri/actions/workflows/ci.yml/badge.svg)](https://github.com/fiscalbase/firma-sri/actions/workflows/ci.yml) [![Licencia](https://img.shields.io/npm/l/firma-sri)](https://github.com/fiscalbase/firma-sri/blob/main/LICENSE)
