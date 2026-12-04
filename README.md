@@ -4,48 +4,61 @@
 
 # firma-sri
 
-Firma comprobantes electrónicos del SRI de Ecuador con un certificado `.p12`, y verifica la firma de los que recibes.
+Firma el XML de los seis comprobantes electrónicos de Ecuador con un archivo `.p12`. Verifica también los comprobantes recibidos: quién los firmó y si el contenido cambió. Todo ocurre en tu servidor.
 
 [![npm](https://img.shields.io/npm/v/firma-sri)](https://www.npmjs.com/package/firma-sri) [![Descargas](https://img.shields.io/npm/dm/firma-sri)](https://www.npmjs.com/package/firma-sri) [![CI](https://github.com/fiscalbase/firma-sri/actions/workflows/ci.yml/badge.svg)](https://github.com/fiscalbase/firma-sri/actions/workflows/ci.yml) [![Licencia](https://img.shields.io/npm/l/firma-sri)](https://github.com/fiscalbase/firma-sri/blob/main/LICENSE)
 
-```typescript
-import { readFile } from "node:fs/promises";
-import { signXml, verifySignature } from "firma-sri";
-
-const p12 = await readFile("certificado.p12");
-const firmado = signXml(xml, { p12, password: "clave del certificado" });
-
-const { certificate, signingTime } = verifySignature(firmado);
-certificate.holder; // { ruc: "1792146739001" }
-```
-
-¿También necesitas emitir la factura? [Prueba la API de Fiscalbase en Sandbox](https://fiscalbase.io/sandbox-sri?utm_source=firma-sri&utm_medium=readme&utm_campaign=package-banner#simular).
-
-- **Escrita desde las especificaciones.** La ficha técnica del SRI, XMLDSig, XAdES 1.3.2, Canonical XML 1.0 y RFC 4514, citadas junto al código.
-- **Los seis comprobantes.** Factura, liquidación de compra, nota de crédito, nota de débito, guía de remisión y comprobante de retención. El SRI autoriza este perfil de firma en sus ambientes de pruebas y de producción.
-- **Firma y verifica.** Lee quién firmó un comprobante recibido y comprueba que nadie lo cambió después.
-- **Lee el certificado.** El RUC y la cédula del titular, de las trece entidades de certificación acreditadas en Ecuador, y los archivos antiguos con RC2 o 3DES.
-- **No toca tu XML.** La firma se añade al final y cada carácter del documento queda como estaba.
-- **Probada con propiedades.** Documentos generados al azar, verificados con xml-crypto y con xmlsec1, y validados contra los XSD del SRI y de XAdES.
-- **Publicada con procedencia.** Cada versión sale de GitHub Actions con una declaración de procedencia de npm que puedes verificar.
+[Firmar](#firmar) · [Verificar](#verificar) · [Revisar un certificado](#leer-un-certificado) · [Perfil XAdES](#qué-firma-exactamente)
 
 ## Instalación
 
 ```bash
-pnpm add firma-sri
+npm install firma-sri
 ```
 
-O con `npm install firma-sri`, `yarn add firma-sri` o `bun add firma-sri`.
+O con `pnpm add firma-sri`, `yarn add firma-sri` o `bun add firma-sri`.
 
 Necesita Node.js 22.12 o posterior, porque firma con `node:crypto`. Se publica solo como módulo ES, y `require("firma-sri")` también lo carga. No funciona en el navegador.
 
+## Prueba una firma local
+
+Este ejemplo crea un certificado de prueba, firma un XML mínimo y comprueba la firma. No necesita credenciales ni produce una factura con validez tributaria.
+
+```javascript
+import { signXml, verifySignature } from "firma-sri";
+import { createSelfSignedCertificate } from "firma-sri/testing";
+
+const password = "solo-para-esta-prueba";
+const p12 = createSelfSignedCertificate({ password });
+const xml = '<factura id="comprobante"><prueba>1</prueba></factura>';
+const firmado = signXml(xml, { p12, password });
+const { signingTime } = verifySignature(firmado);
+console.log(signingTime instanceof Date); // true
+```
+
+### ¿Solo firmar o también emitir?
+
+| Si ya tienes el XML | Si tienes los datos de la venta |
+| --- | --- |
+| `firma-sri` añade la firma en tu servidor. Tú gestionas el envío al SRI, la autorización y la entrega. | Envía el pedido en JSON a la API de Fiscalbase. Fiscalbase firma el XML, lo presenta al SRI y te avisa por webhook cuando puedes entregar el XML y el PDF. |
+
+[Prueba una factura en Sandbox, sin tarjeta ni envío al SRI](https://fiscalbase.io/sandbox-sri?utm_source=firma-sri&utm_medium=readme&utm_campaign=package-integration#simular). La biblioteca no requiere cuenta.
+
+## Qué no hace
+
+- No arma el XML del comprobante ni calcula la clave de acceso.
+- No envía el comprobante al SRI ni consulta su autorización.
+- No comprueba la cadena del certificado ni si fue revocado.
+
 ## API
+
+Con un XML listo, usa `signXml`; con un comprobante recibido, usa `verifySignature`. Si estás aceptando un `.p12`, empieza por `readCertificate`.
 
 ### Firmar
 
 #### `signXml(xml: string, certificado: { p12: Uint8Array; password: string }, opciones?: { algorithm?: "sha1" | "sha256" }): string`
 
-Devuelve el mismo XML con una firma XAdES-BES como último hijo de la raíz. La raíz debe llevar `id="comprobante"`, como piden los esquemas del SRI.
+Añade una firma XAdES-BES como último hijo de la raíz, sin reescribir el resto del XML. La raíz debe llevar `id="comprobante"`, como piden los esquemas del SRI.
 
 ```typescript
 const firmado = signXml(xml, { p12, password });
@@ -89,13 +102,13 @@ try {
 }
 ```
 
-Dice quién firmó y que nada cambió desde entonces. No dice que el SRI haya autorizado el comprobante, ni que el certificado venga de una entidad acreditada.
+La firma válida vincula el certificado con el contenido. Comprueba por separado la autorización del SRI y la confianza en la entidad emisora.
 
 ### Leer un certificado
 
 #### `readCertificate(p12: Uint8Array, password: string): CertificateInfo`
 
-Abre un archivo `.p12` y dice de quién es, quién lo emitió y hasta cuándo vale. Sirve para revisar un certificado antes de guardarlo o de firmar con él.
+Antes de guardar un `.p12`, revisa su titular, su vigencia y si la clave permite firmar. Estos datos salen del certificado, no de una consulta al SRI.
 
 ```typescript
 const certificado = readCertificate(p12, password);
@@ -140,33 +153,13 @@ Acepta `commonName`, `ruc`, `cedula`, `validDays` (365 por defecto) y `now`.
 
 ## Qué firma, exactamente
 
-Una firma `ds:Signature` envuelta (enveloped), con XAdES-BES 1.3.2 y Canonical XML 1.0 inclusivo, como la escribe el facturador gratuito del SRI.
+El resultado contiene una `ds:Signature` dentro del comprobante (firma envuelta). Usa XAdES-BES 1.3.2 y Canonical XML 1.0 inclusivo, como la escribe el facturador gratuito del SRI.
 
 - `SignedInfo` lleva tres referencias: el documento (`#comprobante`, con la transformación `enveloped-signature`), las propiedades firmadas de XAdES y el `KeyInfo`.
 - `KeyInfo` lleva el certificado del titular, sin su cadena, y su clave pública como `RSAKeyValue`.
 - `SigningTime` es la hora de la firma en Ecuador continental, al segundo: `2026-10-02T07:51:22-05:00`. El SRI rechaza una firma con fecha posterior a la suya, así que el reloj de tu servidor debe estar sincronizado.
 - `X509IssuerName` sigue RFC 4514, con `EMAILADDRESS` en lugar de `E`, porque el verificador del SRI lee el nombre con `X500Principal` de Java.
 - `X509SerialNumber` es el número de serie en decimal.
-
-## Qué no hace
-
-- No arma el XML del comprobante ni calcula la clave de acceso.
-- No envía el comprobante al SRI ni consulta su autorización.
-- No comprueba la cadena del certificado ni si fue revocado.
-
-## Contribuir
-
-```bash
-pnpm install
-pnpm check        # formato, lint y código sin usar
-pnpm check-types  # tipos
-pnpm test         # pruebas
-pnpm build        # compila a dist/
-```
-
-Las pruebas que verifican con [xmlsec1](https://www.aleksey.com/xmlsec/) corren si lo tienes instalado (`brew install xmlsec1`, `apt install xmlsec1`). CI siempre las corre.
-
-Cada cambio llega a `main` con un pull request. Las reglas del repositorio están en [AGENTS.md](https://github.com/fiscalbase/firma-sri/blob/main/AGENTS.md).
 
 ## In English
 
@@ -180,6 +173,20 @@ const { certificate, signingTime } = verifySignature(signed);
 ```
 
 It needs Node.js 22.12 or later. Function names, error reasons and messages are English. The API reference above applies as written.
+
+## Contribuir
+
+```bash
+pnpm install
+pnpm check        # formato, lint y código sin usar
+pnpm check-types  # tipos
+pnpm test         # pruebas
+pnpm build        # compila a dist/
+```
+
+Las pruebas generan documentos, validan sus esquemas y comprueban las firmas con implementaciones independientes. Las que verifican con [xmlsec1](https://www.aleksey.com/xmlsec/) corren si lo tienes instalado (`brew install xmlsec1`, `apt install xmlsec1`). CI siempre las corre.
+
+Cada cambio llega a `main` con un pull request. Las reglas del repositorio están en [AGENTS.md](https://github.com/fiscalbase/firma-sri/blob/main/AGENTS.md).
 
 ## Licencia
 
