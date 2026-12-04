@@ -2,8 +2,6 @@
   <a href="https://fiscalbase.io/sandbox-sri?utm_source=firma-sri&amp;utm_medium=readme&amp;utm_campaign=package-banner#simular"><img src="https://assets.fiscalbase.io/packages/firma-sri/banner.svg" alt="firma-sri · Fiscalbase" width="100%"></a>
 </p>
 
-[Probar la emisión en Sandbox con Fiscalbase](https://fiscalbase.io/sandbox-sri?utm_source=firma-sri&utm_medium=readme&utm_campaign=package-banner#simular)
-
 # firma-sri
 
 Firma comprobantes electrónicos del SRI de Ecuador con un certificado `.p12`, y verifica la firma de los que recibes.
@@ -20,6 +18,8 @@ const firmado = signXml(xml, { p12, password: "clave del certificado" });
 const { certificate, signingTime } = verifySignature(firmado);
 certificate.holder; // { ruc: "1792146739001" }
 ```
+
+¿También necesitas emitir la factura? [Prueba la API de Fiscalbase en Sandbox](https://fiscalbase.io/sandbox-sri?utm_source=firma-sri&utm_medium=readme&utm_campaign=package-banner#simular).
 
 - **Escrita desde las especificaciones.** La ficha técnica del SRI, XMLDSig, XAdES 1.3.2, Canonical XML 1.0 y RFC 4514, citadas junto al código.
 - **Los seis comprobantes.** Factura, liquidación de compra, nota de crédito, nota de débito, guía de remisión y comprobante de retención. El SRI autoriza este perfil de firma en sus ambientes de pruebas y de producción.
