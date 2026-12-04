@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://fiscalbase.io/sandbox-sri?utm_source=firma-sri&amp;utm_medium=readme&amp;utm_campaign=package-banner#simular"><img src="https://assets.fiscalbase.io/packages/firma-sri/banner.svg" alt="firma-sri · Fiscalbase" width="100%"></a>
+  <a href="https://fiscalbase.io/open-source/firma-sri"><img src="https://assets.fiscalbase.io/packages/firma-sri/banner.svg" alt="firma-sri · Fiscalbase" width="100%"></a>
 </p>
 
 # firma-sri
@@ -44,7 +44,11 @@ console.log(signingTime instanceof Date); // true
 | --- | --- |
 | `firma-sri` añade la firma en tu servidor. Tú gestionas el envío al SRI, la autorización y la entrega. | Envía el pedido en JSON a la API de Fiscalbase. Fiscalbase firma el XML, lo presenta al SRI y te avisa por webhook cuando puedes entregar el XML y el PDF. |
 
-[Prueba una factura en Sandbox, sin tarjeta ni envío al SRI](https://fiscalbase.io/sandbox-sri?utm_source=firma-sri&utm_medium=readme&utm_campaign=package-integration#simular). La biblioteca no requiere cuenta.
+<p align="center">
+  <a href="https://fiscalbase.io/api-facturacion-electronica-sri-ecuador?utm_source=firma-sri&amp;utm_medium=readme&amp;utm_campaign=package-integration#peticion"><img src="https://assets.fiscalbase.io/packages/shared/invoicing-api.svg" alt="Fiscalbase: del pedido en JSON a la factura autorizada por el SRI" width="100%"></a>
+</p>
+
+[Probar la API de facturación en Sandbox](https://fiscalbase.io/api-facturacion-electronica-sri-ecuador?utm_source=firma-sri&utm_medium=readme&utm_campaign=package-integration#peticion). La biblioteca no requiere cuenta.
 
 ## Qué no hace
 
