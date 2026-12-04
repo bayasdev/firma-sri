@@ -1,6 +1,6 @@
 {
   "name": "firma-sri",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Firma electrónica XAdES-BES de comprobantes electrónicos del SRI de Ecuador con un certificado .p12, y verificación de la firma. Sign and verify Ecuador SRI electronic invoices (XAdES-BES). TypeScript.",
   "keywords": [
     "comprobantes electronicos",
@@ -24,7 +24,7 @@
     "xml signature",
     "xmldsig"
   ],
-  "homepage": "https://github.com/fiscalbase/firma-sri#readme",
+  "homepage": "https://fiscalbase.io/open-source/firma-sri",
   "bugs": {
     "url": "https://github.com/fiscalbase/firma-sri/issues"
   },
